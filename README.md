@@ -30,15 +30,3 @@ Plain HTML, CSS and JavaScript. No frameworks and no build step. Works offline f
 ## Contact
 
 By email only for now (the address is shown on the portfolio page).
-
----
-
-## Українською
-
-Портфоліо Baxcol: прості й швидкі сайти для місцевого бізнесу (сайти-візитки, адаптація під телефон, дрібні правки).
-
-- **Сторінка:** https://baxcol.github.io/Portfolio-sites/
-- `barbershop/` — демонстраційний сайт вигаданого барбершопа.
-- Трекер звичок і навчання лежить в окремому репозиторії: https://github.com/Baxcol/tracker
-- Зроблено разом з ІІ-асистентом (Claude). Проєктами керую я, результат перевіряю і код правлю сама.
-- Зв'язок поки що лише поштою (адреса на сторінці портфоліо).
