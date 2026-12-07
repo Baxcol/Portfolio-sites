@@ -91,7 +91,11 @@
     <section id="contact" class="wrap contact">
       <h2 data-i18n="contact_h">Контакт</h2>
       <p data-i18n="contact_p">Поки що спілкуюся лише письмово, на пошті. Опишіть задачу кількома реченнями й додайте посилання на ваш сайт, якщо він є.</p>
-      <a class="btn" id="mail" href="#contact"><span data-i18n="contact_btn">Написати на пошту</span></a>
+      <div class="links mailbtns">
+        <a class="btn" id="mail" href="#contact"><span data-i18n="contact_btn">Написати на пошту</span></a>
+        <button type="button" class="btn ghost" id="copy"><span data-i18n="contact_copy">Скопіювати адресу</span></button>
+        <a class="btn ghost" id="gmail" href="#contact" target="_blank" rel="noopener"><span data-i18n="contact_gmail">Відкрити в Gmail</span></a>
+      </div>
       <p class="mailtext" id="mailtext"></p>
       <noscript><p class="note">Для відображення пошти потрібен JavaScript.</p></noscript>
     </section>
