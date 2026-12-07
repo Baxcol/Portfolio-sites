@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baxcol — сайти для місцевого бізнесу</title>
+  <meta name="description" content="Прості та швидкі сайти-візитки, адаптація під телефон і дрібні правки для місцевого бізнесу.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M18 34l10 10 20-22' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#top">Baxcol</a>
+      <nav class="menu" aria-label="Меню">
+        <a href="#services" data-i18n="nav_services">Послуги</a>
+        <a href="#work" data-i18n="nav_work">Роботи</a>
+        <a href="#learning" data-i18n="nav_learning">Навчання</a>
+        <a href="#contact" data-i18n="nav_contact">Контакт</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Мова / Language">
+        <button type="button" data-lang="uk" class="on" aria-pressed="true">UA</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <h1 data-i18n="h1">Прості й швидкі сайти для місцевого бізнесу</h1>
+      <p class="lead" data-i18n="lead">Сайт-візитка, адаптація під телефон і дрібні правки для вашого сайту. Працюю письмово: ви коротко описуєте задачу, я відповідаю з планом і строками.</p>
+      <a class="btn" href="#contact" data-i18n="cta">Написати на пошту</a>
+    </section>
+
+    <section id="services" class="wrap">
+      <h2 data-i18n="services_h">Чим можу допомогти</h2>
+      <div class="cards">
+        <article class="card">
+          <h3 data-i18n="s1_h">Сайт-візитка</h3>
+          <p data-i18n="s1_p">Одна сторінка: хто ви, що пропонуєте, ціни, години роботи, контакти та мапа. Зручно відкривається на телефоні.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="s2_h">Адаптація під телефон</h3>
+          <p data-i18n="s2_p">Якщо ваш сайт незручно читати зі смартфона, виправлю відображення, кнопки та текст.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="s3_h">Дрібні правки</h3>
+          <p data-i18n="s3_p">Оновити ціни й тексти, додати кнопку «зателефонувати», виправити помилки на сторінці.</p>
+        </article>
+      </div>
+      <p class="note" data-i18n="price_note">Вартість називаю після опису задачі, без прихованих доплат.</p>
+    </section>
+
+    <section id="work" class="wrap">
+      <h2 data-i18n="work_h">Роботи</h2>
+      <article class="card work">
+        <h3 data-i18n="w1_h">Трекер звичок і навчання</h3>
+        <p data-i18n="w1_p">Веб-застосунок, який об'єднує звички та навчання: підходи, відсотки, статистика за день, тиждень і місяць, календар, вихідні, офлайн-режим і встановлення на телефон. Написаний на чистих HTML, CSS і JavaScript без фреймворків.</p>
+        <p class="note" data-i18n="w1_note">Інтерфейс доступний трьома мовами: English, Українська, Русский.</p>
+        <ul class="tags" aria-label="Технології"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PWA</li></ul>
+        <div class="links">
+          <a class="btn" href="https://baxcol.github.io/tracker/" data-i18n="w1_open">Відкрити застосунок</a>
+          <a class="btn ghost" href="https://github.com/Baxcol/tracker" data-i18n="w1_code">Код на GitHub</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="learning" class="wrap">
+      <h2 data-i18n="learn_h">Навчання</h2>
+      <ul class="list">
+        <li><strong data-i18n="l1_t">freeCodeCamp: Застарілий адаптивний вебдизайн V8</strong> <span class="muted" data-i18n="l1_d">≈300 годин, 17 вересня 2026</span> · <a href="https://freecodecamp.org/ukrainian/certification/baxcol/responsive-web-design" data-i18n="l1_link">перевірити сертифікат</a></li>
+        <li><strong data-i18n="l2_t">SoloLearn: Introduction to JavaScript</strong> <span class="muted" data-i18n="l2_d">1 липня 2026</span></li>
+        <li data-i18n="l_cw">Codewars: 4 kyu (JavaScript), 168 розв'язаних ката.</li>
+        <li data-i18n="l3">130+ днів безперервної практики з HTML, CSS і JavaScript.</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="wrap contact">
+      <h2 data-i18n="contact_h">Контакт</h2>
+      <p data-i18n="contact_p">Поки що спілкуюся лише письмово, на пошті. Опишіть задачу кількома реченнями й додайте посилання на ваш сайт, якщо він є.</p>
+      <a class="btn" id="mail" href="#contact"><span data-i18n="contact_btn">Написати на пошту</span></a>
+      <p class="mailtext" id="mailtext"></p>
+      <noscript><p class="note">Для відображення пошти потрібен JavaScript.</p></noscript>
+    </section>
+  </main>
+
+  <div class="bunnies" id="bunnies" aria-hidden="true"></div>
+
+  <footer class="wrap foot">
+    <span>© 2026 Baxcol</span>
+    <span data-i18n="foot">Зроблено на GitHub Pages</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+:root {
+  --bg: #f6f6fb; --card: #ffffff; --text: #1b1b29; --muted: #62677a; --line: #e2e3ec;
+  --accent: #4f46e5; --accent-soft: #eceafd; --on-accent: #ffffff;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1117; --card: #181b25; --text: #eceef6; --muted: #9399ac; --line: #2a2e3d;
+    --accent: #8a84ff; --accent-soft: #24234a; --on-accent: #0f1117; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1117; --card: #181b25; --text: #eceef6; --muted: #9399ac; --line: #2a2e3d;
+  --accent: #8a84ff; --accent-soft: #24234a; --on-accent: #0f1117; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--font); }
+a { color: var(--accent); }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+.muted { color: var(--muted); }
+.note { color: var(--muted); font-size: 15px; }
+
+/* верх */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; gap: 16px; height: 60px; }
+.brand { font-weight: 800; font-size: 20px; text-decoration: none; color: var(--text); margin-right: auto; }
+.menu { display: flex; gap: 18px; }
+.menu a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 600; }
+.menu a:hover { color: var(--accent); }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.lang button { border: 0; background: var(--card); color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; padding: 6px 12px; cursor: pointer; }
+.lang button.on { background: var(--accent); color: var(--on-accent); }
+
+/* блоки */
+section.wrap { padding-top: 36px; padding-bottom: 36px; }
+.hero.wrap { padding-top: 64px; padding-bottom: 48px; }
+h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -.01em; }
+h2 { font-size: 26px; margin: 0 0 18px; }
+h3 { font-size: 19px; margin: 0 0 8px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 0 26px; }
+
+.btn { display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 700;
+  padding: 12px 22px; border-radius: 12px; border: 2px solid var(--accent); transition: transform .08s ease, filter .12s ease; }
+.btn:hover { filter: brightness(1.06); }
+.btn:active { transform: scale(.97); filter: brightness(.9); }
+.btn.ghost { background: transparent; color: var(--accent); }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.card p { margin: 0; color: var(--muted); }
+.card.work p { margin-bottom: 12px; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 4px 0 18px; }
+.tags li { background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; padding: 4px 12px; border-radius: 999px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.list { padding-left: 20px; margin: 0; }
+.list li { margin-bottom: 10px; }
+
+.contact { text-align: left; }
+.mailtext { margin: 12px 0 0; font-weight: 700; word-break: break-all; }
+.foot { display: flex; justify-content: space-between; gap: 12px; padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+/* зайчики внизу: чёрные на светлом фоне и белые на тёмном (цвет берётся из темы) */
+.bunnies { position: relative; max-width: 880px; height: 100px; margin: 24px auto 0; overflow: hidden; color: var(--text); }
+.bun { position: absolute; left: 0; bottom: 0; width: 52px; height: 52px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mv { width: 100%; height: 100%; transform-origin: 50% 80%; }
+.fl { width: 100%; height: 100%; }
+.bun svg { display: block; fill: currentColor; }
+.bun .eye { fill: var(--bg); }
+.bun .in { fill: var(--bg); opacity: .35; }
+.bun .arm { stroke: var(--bg); stroke-width: 1.2; transform-box: fill-box; transform-origin: 50% 100%; transition: transform .25s ease; }
+.bun.shy .arm.l { transform: translate(7px, -14px) rotate(14deg); }
+.bun.shy .arm.r { transform: translate(-7px, -14px) rotate(-14deg); }
+.bun.shy .ear, .bun.shy .in { animation: none; }
+/* уши наклонены через CSS (от основания), чтобы покачивание начиналось без скачка */
+.bun .ear, .bun .in { transform-box: fill-box; transform-origin: 50% 100%; --r: -10deg; transform: rotate(var(--r)); }
+.bun .ear.r, .bun .in.r { --r: 10deg; }
+@keyframes wig { 0%, 100% { transform: rotate(var(--r)); } 25% { transform: rotate(calc(var(--r) + 9deg)); } 75% { transform: rotate(calc(var(--r) - 9deg)); } }
+.bun .wig { animation: wig .45s ease-in-out 2; }
+.bun .arm { stroke: var(--bg); stroke-width: 1.2; transform-box: fill-box; transform-origin: 50% 100%; transition: transform .25s ease; }
+.bun.shy .arm.l { transform: translate(7px, -14px) rotate(14deg); }
+.bun.shy .arm.r { transform: translate(-7px, -14px) rotate(-14deg); }
+.bun.shy .ear, .bun.shy .in { animation: none; }
+@keyframes wig { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(8deg); } 75% { transform: rotate(-8deg); } }
+.bun .wig { animation: wig .45s ease-in-out 2; transform-box: fill-box; transform-origin: 50% 100%; }
+
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .cards { grid-template-columns: 1fr; }
+  .menu { display: none; }
+  body { font-size: 16px; }
+  .hero.wrap { padding-top: 40px; }
+  section.wrap { padding-top: 28px; padding-bottom: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 11; background: var(--bg); }
