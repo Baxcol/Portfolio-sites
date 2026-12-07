@@ -22,6 +22,10 @@
       w1_p: 'Веб-застосунок, який об\'єднує звички та навчання: підходи, відсотки, статистика за день, тиждень і місяць, календар, вихідні, офлайн-режим і встановлення на телефон. Написаний на чистих HTML, CSS і JavaScript без фреймворків.',
       w1_note: 'Інтерфейс доступний трьома мовами: English, Українська, Русский.',
       w1_open: 'Відкрити застосунок', w1_code: 'Код на GitHub',
+      w2_h: 'Демо: сайт-візитка барбершопа',
+      w2_p: 'Одна сторінка для вигаданого барбершопа: ціни, години роботи зі статусом «відкрито зараз» і контакти. Зручна на телефоні, без жодних фреймворків.',
+      w2_note: 'Демонстраційний концепт, бізнес вигаданий.',
+      w2_open: 'Відкрити демо',
       learn_h: 'Навчання',
       l1_t: 'freeCodeCamp: Застарілий адаптивний вебдизайн V8', l1_d: '≈300 годин, 17 вересня 2026', l1_link: 'перевірити сертифікат',
       l2_t: 'SoloLearn: Introduction to JavaScript', l2_d: '1 липня 2026',
@@ -50,6 +54,10 @@
       w1_p: 'A web app that combines habits and studying: sessions, percentages, daily, weekly and monthly statistics, a calendar, days off, offline mode and installation on a phone. Written in plain HTML, CSS and JavaScript, no frameworks.',
       w1_note: 'The interface is available in English, Ukrainian and Russian.',
       w1_open: 'Open the app', w1_code: 'Code on GitHub',
+      w2_h: 'Demo: barbershop one-page site',
+      w2_p: 'A one-page site for a fictional barbershop: prices, opening hours with an “open now” status, and contacts. Works well on a phone, no frameworks.',
+      w2_note: 'A demonstration concept, the business is fictional.',
+      w2_open: 'Open the demo',
       learn_h: 'Learning',
       l1_t: 'freeCodeCamp: Legacy Responsive Web Design V8', l1_d: '≈300 hours, 17 September 2026', l1_link: 'verify certificate',
       l2_t: 'SoloLearn: Introduction to JavaScript', l2_d: '1 July 2026',
@@ -188,7 +196,7 @@
   }
 
   if (strip) {
-    var count = Math.max(1, document.querySelectorAll('#work .card.work').length);
+    var count = Math.max(1, document.querySelectorAll('.card.work').length);
     for (var b = 0; b < count; b++) makeBunny(b, count);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { onScreen = en[0].isIntersecting; }).observe(strip);

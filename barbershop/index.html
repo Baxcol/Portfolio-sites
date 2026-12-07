@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Барбершоп «Тиха Гавань» (демо)</title>
+<meta name="description" content="Демонстраційний концепт сайту-візитки для вигаданого барбершопа: ціни, години роботи, контакти.">
+<meta name="theme-color" content="#16202e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316202e'/%3E%3Cpath d='M22 12h20v40H22z' fill='%23fff'/%3E%3Cpath d='M22 20l20-8v10l-20 8zM22 40l20-8v10l-20 8z' fill='%23c0392b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+  /* Палітра: холодне біле тло, чорнильно-синій текст, червоне й синє зі смуг барбер-стовпа */
+  :root {
+    --paper: #f2f4f7; --card: #ffffff; --ink: #16202e; --muted: #566176; --line: #d6dbe3;
+    --red: #c0392b; --blue: #2a4a7a; --band: #16202e; --band-ink: #f2f4f7; --band-muted: #b6c0d0;
+    --display: "Oswald", "Arial Narrow", Impact, sans-serif;
+    --text: "Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.55 var(--text); }
+  a { color: inherit; }
+  .in { max-width: 960px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+
+  .ribbon { background: var(--red); color: #fff; font-size: 14px; font-weight: 600; text-align: center; padding: 6px 12px; }
+
+  header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 18px; min-height: 58px; }
+  .logo { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; margin-right: auto; }
+  .logo span { color: var(--red); }
+  nav { display: flex; gap: 18px; }
+  nav a { text-decoration: none; font-weight: 600; font-size: 16px; color: var(--muted); }
+  nav a:hover { color: var(--red); }
+  .call-s { font-weight: 700; text-decoration: none; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 15px; white-space: nowrap; }
+
+  .hero { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-top: 48px; padding-bottom: 52px; }
+  .hero-text { min-width: 0; }
+  .kicker { font-family: var(--display); letter-spacing: .12em; text-transform: uppercase; font-size: 15px; color: var(--blue); margin: 0 0 10px; }
+  h1 { font-family: var(--display); font-weight: 700; font-size: clamp(38px, 8vw, 68px); line-height: 1.02; text-transform: uppercase; margin: 0 0 16px; text-wrap: balance; }
+  .lead { max-width: 30em; color: var(--muted); font-size: 19px; margin: 0 0 26px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; font-weight: 700; text-decoration: none; padding: 14px 24px; border-radius: 8px; border: 2px solid var(--ink); transition: transform .08s ease, background-color .15s ease; }
+  .btn.solid { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.solid:hover { background: #a82f23; border-color: #a82f23; }
+  .btn.line:hover { background: var(--ink); color: #fff; }
+  .btn:active { transform: scale(.97); }
+
+  /* барбер-стовп: смуги повільно їдуть угору */
+  .pole { flex: none; width: 66px; height: 260px; border-radius: 33px; position: relative; border: 3px solid var(--ink); overflow: hidden; background-color: #fff;
+    background-image: repeating-linear-gradient(-45deg, var(--red) 0 16px, #fff 16px 32px, var(--blue) 32px 48px, #fff 48px 64px);
+    background-size: 100% 90.51px; animation: pole 6s linear infinite; }
+  .pole::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.22), rgba(255,255,255,0) 35%, rgba(255,255,255,.35) 55%, rgba(0,0,0,.18)); }
+  @keyframes pole { to { background-position: 0 -90.51px; } }
+
+  .stripe { height: 10px; background: repeating-linear-gradient(-45deg, var(--red) 0 14px, #fff 14px 28px, var(--blue) 28px 42px, #fff 42px 56px); }
+
+  section { padding-top: 48px; padding-bottom: 48px; }
+  h2 { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(28px, 5vw, 38px); margin: 0 0 22px; }
+
+  .prices { list-style: none; margin: 0; padding: 0; max-width: 640px; }
+  .prices li { display: flex; align-items: baseline; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .prices .name { font-weight: 700; }
+  .prices .time { color: var(--muted); font-size: 15px; white-space: nowrap; }
+  .prices .dots { flex: 1; min-width: 12px; border-bottom: 2px dotted #aab3c2; transform: translateY(-4px); }
+  .prices .sum { font-family: var(--display); font-weight: 600; font-size: 22px; white-space: nowrap; }
+  .fine { color: var(--muted); font-size: 15px; margin: 14px 0 0; }
+
+  .band { background: var(--band); color: var(--band-ink); }
+  .band h2 { color: #fff; }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  .status { display: inline-block; font-weight: 700; padding: 6px 14px; border-radius: 999px; background: #243247; margin: 0 0 18px; }
+  .status::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #8d99ad; margin-right: 8px; }
+  .status.open::before { background: #4cc38a; }
+  .status.closed::before { background: #e5655a; }
+  table.hours { border-collapse: collapse; width: 100%; font-size: 20px; }
+  .hours th, .hours td { text-align: left; padding: 10px 0; border-bottom: 1px solid #2f3d54; font-weight: 600; }
+  .hours td { text-align: right; font-variant-numeric: tabular-nums; }
+  .hours tr.today th, .hours tr.today td { color: #fff; font-weight: 700; }
+  .hours tr.today th::after { content: " · сьогодні"; color: var(--band-muted); font-weight: 600; font-size: 15px; }
+  .hours .off td { color: var(--band-muted); }
+  .note-b { color: var(--band-muted); font-size: 16px; margin: 0; }
+
+  .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  .box h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; font-size: 16px; color: var(--blue); margin: 0 0 8px; }
+  .box p { margin: 0; }
+  .phone { font-family: var(--display); font-size: 28px; font-weight: 600; letter-spacing: .02em; text-decoration: none; }
+  .phone:hover { color: var(--red); }
+
+  footer { border-top: 1px solid var(--line); padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size: 15px; }
+  footer strong { color: var(--ink); }
+
+  a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .band a:focus-visible { outline-color: #fff; }
+
+  @media (max-width: 720px) {
+    nav { display: none; }
+    body { font-size: 17px; }
+    .hero { padding-top: 32px; padding-bottom: 40px; gap: 18px; }
+    .pole { width: 44px; height: 200px; border-radius: 22px; background-size: 100% 90.51px; }
+    .hours-grid { grid-template-columns: 1fr; gap: 22px; }
+    .btn { padding: 13px 20px; }
+    section { padding-top: 36px; padding-bottom: 36px; }
+  }
+  @media (max-width: 380px) { .pole { display: none; } .call-s { padding: 8px 10px; } }
+  @media (prefers-reduced-motion: reduce) { .pole { animation: none; } html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body id="top">
+  <div class="ribbon">Демо-концепт · вигаданий бізнес · назва, адреса, телефон і ціни наведені для прикладу</div>
+
+  <header class="top">
+    <div class="in bar">
+      <a class="logo" href="#top">Тиха <span>Гавань</span></a>
+      <nav aria-label="Розділи">
+        <a href="#prices">Ціни</a>
+        <a href="#hours">Години</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <a class="call-s" href="tel:+380000000000">Подзвонити</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="in hero">
+      <div class="hero-text">
+        <p class="kicker">Чоловічий барбершоп</p>
+        <h1>Стрижка, яка тримає форму</h1>
+        <p class="lead">Чоловічі стрижки, догляд за бородою та класичне гоління. Запис за телефоном, без черг і без поспіху.</p>
+        <div class="btns">
+          <a class="btn solid" href="tel:+380000000000">Записатися за телефоном</a>
+          <a class="btn line" href="#prices">Дивитися ціни</a>
+        </div>
+      </div>
+      <div class="pole" role="img" aria-label="Барберський стовп"></div>
+    </div>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <section id="prices" class="in">
+      <h2>Послуги та ціни</h2>
+      <ul class="prices">
+        <li><span class="name">Чоловіча стрижка</span><span class="dots"></span><span class="time">45 хв</span><span class="sum">450 грн</span></li>
+        <li><span class="name">Борода: форма і догляд</span><span class="dots"></span><span class="time">30 хв</span><span class="sum">300 грн</span></li>
+        <li><span class="name">Стрижка + борода</span><span class="dots"></span><span class="time">70 хв</span><span class="sum">700 грн</span></li>
+        <li><span class="name">Королівське гоління</span><span class="dots"></span><span class="time">40 хв</span><span class="sum">400 грн</span></li>
+        <li><span class="name">Дитяча стрижка (до 12 років)</span><span class="dots"></span><span class="time">30 хв</span><span class="sum">350 грн</span></li>
+      </ul>
+      <p class="fine">Ціни вказані для прикладу. У справжньому проєкті їх підставляють із вашого прайсу.</p>
+    </section>
+
+    <div class="band" id="hours">
+      <section class="in">
+        <h2>Години роботи</h2>
+        <div class="hours-grid">
+          <div>
+            <p class="status" id="status">Перевіряємо…</p>
+            <p class="note-b">Запис за телефоном. Якщо потрібен інший час, просто зателефонуйте.</p>
+          </div>
+          <table class="hours" aria-label="Графік роботи">
+            <tbody>
+              <tr data-d="1"><th scope="row">Понеділок</th><td>10:00 – 20:00</td></tr>
+              <tr data-d="2"><th scope="row">Вівторок</th><td>10:00 – 20:00</td></tr>
+              <tr data-d="3"><th scope="row">Середа</th><td>10:00 – 20:00</td></tr>
+              <tr data-d="4"><th scope="row">Четвер</th><td>10:00 – 20:00</td></tr>
+              <tr data-d="5"><th scope="row">П’ятниця</th><td>10:00 – 20:00</td></tr>
+              <tr data-d="6"><th scope="row">Субота</th><td>10:00 – 18:00</td></tr>
+              <tr data-d="0" class="off"><th scope="row">Неділя</th><td>вихідний</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section id="contacts" class="in">
+      <h2>Контакти</h2>
+      <div class="contacts">
+        <div class="box"><h3>Телефон</h3><p><a class="phone" href="tel:+380000000000">+380 00 000 00 00</a></p></div>
+        <div class="box"><h3>Адреса</h3><p>вул. Прикладна, 12<br>вхід із двору, 1 поверх</p></div>
+        <div class="box"><h3>Як дістатися</h3><p>Три хвилини пішки від зупинки «Центр». Поруч є безкоштовна парковка.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="in">
+    <p><strong>Це демонстраційний концепт.</strong> Барбершоп «Тиха Гавань» вигаданий, збігів із реальними закладами немає. Сайт створено як приклад роботи: <a href="../">Baxcol</a>.</p>
+  </footer>
+
+  <script>
+    /* Показує, чи відкрито зараз, і виділяє сьогоднішній день у графіку */
+    (function () {
+      var S = { 0: null, 1: [10, 20], 2: [10, 20], 3: [10, 20], 4: [10, 20], 5: [10, 20], 6: [10, 18] };
+      var now = new Date(), d = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
+      var rows = document.querySelectorAll('.hours tr');
+      for (var i = 0; i < rows.length; i++) if (Number(rows[i].getAttribute('data-d')) === d) rows[i].className += ' today';
+      var el = document.getElementById('status'), t = S[d], txt, cls;
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      if (t && h >= t[0] && h < t[1]) { txt = 'Відкрито зараз, до ' + pad(t[1]) + ':00'; cls = 'open'; }
+      else {
+        var nd = d, add = 0;
+        if (t && h < t[0]) { txt = 'Зараз зачинено, відкриємося сьогодні о ' + pad(t[0]) + ':00'; }
+        else { do { nd = (nd + 1) % 7; add++; } while (!S[nd]); txt = 'Зараз зачинено, відкриємося ' + (add === 1 ? 'завтра' : 'в понеділок') + ' о ' + pad(S[nd][0]) + ':00'; }
+        cls = 'closed';
+      }
+      el.textContent = txt; el.className = 'status ' + cls;
+    })();
+  </script>
+</body>
+</html>
