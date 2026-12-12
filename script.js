@@ -2,8 +2,7 @@
 (function () {
   'use strict';
 
-  // ВПИШИ СВОЮ ПОШТУ МІЖ ЛАПКАМИ, наприклад: 'name@gmail.com'
-  var CONTACT_EMAIL = 'baxcol1324@gmail.com';
+  var CONTACT_EMAIL = 'arhumag42@gmail.com';
 
   var T = {
     uk: {
