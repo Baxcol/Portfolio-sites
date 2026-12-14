@@ -2,6 +2,7 @@
 (function () {
   'use strict';
 
+  // ВПИШИ СВОЮ ПОШТУ МІЖ ЛАПКАМИ, наприклад: 'name@gmail.com'
   var CONTACT_EMAIL = 'arhumag42@gmail.com';
 
   var T = {
@@ -29,6 +30,10 @@
       w3_p: 'Одна сторінка для вигаданої кав\'ярні: меню з цінами, статус «відкрито зараз», години роботи й контакти. Розрахована на відкриття за QR-кодом зі столика.',
       w3_note: 'Демонстраційний концепт, бізнес вигаданий.',
       w3_open: 'Відкрити демо',
+      w4_h: 'Демо: сайт-візитка ресторану',
+      w4_p: 'Одна сторінка для вигаданого ресторану: меню з вкладками, бізнес-ланч, статус «відкрито зараз» і контакти. Світла й темна тема.',
+      w4_note: 'Демонстраційний концепт, бізнес вигаданий.',
+      w4_open: 'Відкрити демо',
       learn_h: 'Навчання',
       l1_t: 'freeCodeCamp: Застарілий адаптивний вебдизайн V8', l1_d: '≈300 годин, 17 вересня 2026', l1_link: 'перевірити сертифікат',
       l2_t: 'SoloLearn: Introduction to JavaScript', l2_d: '1 липня 2026',
@@ -65,6 +70,10 @@
       w3_p: 'A one-page site for a fictional coffee shop: menu with prices, an “open now” status, opening hours and contacts. Made to open from a QR code on the table.',
       w3_note: 'A demonstration concept, the business is fictional.',
       w3_open: 'Open the demo',
+      w4_h: 'Demo: restaurant one-page site',
+      w4_p: 'A one-page site for a fictional restaurant: tabbed menu, a business lunch, an “open now” status and contacts. Light and dark theme.',
+      w4_note: 'A demonstration concept, the business is fictional.',
+      w4_open: 'Open the demo',
       learn_h: 'Learning',
       l1_t: 'freeCodeCamp: Legacy Responsive Web Design V8', l1_d: '≈300 hours, 17 September 2026', l1_link: 'verify certificate',
       l2_t: 'SoloLearn: Introduction to JavaScript', l2_d: '1 July 2026',
