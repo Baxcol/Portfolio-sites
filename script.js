@@ -2,7 +2,8 @@
 (function () {
   'use strict';
 
-  var CONTACT_EMAIL = 'arhumag42@gmail.com';
+  // ВПИШИ СВОЮ ПОШТУ МІЖ ЛАПКАМИ, наприклад: 'name@gmail.com'
+  var CONTACT_EMAIL = '';
 
   var T = {
     uk: {
@@ -25,6 +26,10 @@
       w2_p: 'Одна сторінка для вигаданого барбершопа: ціни, години роботи зі статусом «відкрито зараз» і контакти. Зручна на телефоні, без жодних фреймворків.',
       w2_note: 'Демонстраційний концепт, бізнес вигаданий.',
       w2_open: 'Відкрити демо',
+      w3_h: 'Демо: сайт-візитка кав\'ярні',
+      w3_p: 'Одна сторінка для вигаданої кав\'ярні: меню з цінами, статус «відкрито зараз», години роботи й контакти. Розрахована на відкриття за QR-кодом зі столика.',
+      w3_note: 'Демонстраційний концепт, бізнес вигаданий.',
+      w3_open: 'Відкрити демо',
       learn_h: 'Навчання',
       l1_t: 'freeCodeCamp: Застарілий адаптивний вебдизайн V8', l1_d: '≈300 годин, 17 вересня 2026', l1_link: 'перевірити сертифікат',
       l2_t: 'SoloLearn: Introduction to JavaScript', l2_d: '1 липня 2026',
@@ -33,7 +38,6 @@
       contact_h: 'Контакт',
       contact_p: 'Поки що спілкуюся лише письмово, на пошті. Опишіть задачу кількома реченнями й додайте посилання на ваш сайт, якщо він є.',
       contact_btn: 'Написати на пошту',
-      contact_copy: 'Скопіювати адресу', contact_copied: 'Скопійовано', contact_gmail: 'Відкрити в Gmail',
       mail_subject: 'Запит щодо сайту',
       mail_missing: 'Адреса пошти скоро з\'явиться.',
       foot: 'Зроблено на GitHub Pages'
@@ -58,6 +62,10 @@
       w2_p: 'A one-page site for a fictional barbershop: prices, opening hours with an “open now” status, and contacts. Works well on a phone, no frameworks.',
       w2_note: 'A demonstration concept, the business is fictional.',
       w2_open: 'Open the demo',
+      w3_h: 'Demo: coffee shop one-page site',
+      w3_p: 'A one-page site for a fictional coffee shop: menu with prices, an “open now” status, opening hours and contacts. Made to open from a QR code on the table.',
+      w3_note: 'A demonstration concept, the business is fictional.',
+      w3_open: 'Open the demo',
       learn_h: 'Learning',
       l1_t: 'freeCodeCamp: Legacy Responsive Web Design V8', l1_d: '≈300 hours, 17 September 2026', l1_link: 'verify certificate',
       l2_t: 'SoloLearn: Introduction to JavaScript', l2_d: '1 July 2026',
@@ -66,7 +74,6 @@
       contact_h: 'Contact',
       contact_p: 'For now I communicate in writing only, by email. Describe the task in a few sentences and add a link to your website if you have one.',
       contact_btn: 'Email me',
-      contact_copy: 'Copy address', contact_copied: 'Copied', contact_gmail: 'Open in Gmail',
       mail_subject: 'Website inquiry',
       mail_missing: 'The email address will appear soon.',
       foot: 'Built on GitHub Pages'
@@ -81,34 +88,15 @@
 
   function setMail() {
     var a = document.getElementById('mail'), t = document.getElementById('mailtext');
-    var c = document.getElementById('copy'), g = document.getElementById('gmail');
     if (!a || !t) return;
-    var show = CONTACT_EMAIL ? '' : 'none';
-    a.style.display = show; if (c) c.style.display = show; if (g) g.style.display = show;
-    if (!CONTACT_EMAIL) { t.textContent = T[lang].mail_missing; return; }
-    var subj = encodeURIComponent(T[lang].mail_subject);
-    a.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + subj;
-    if (g) g.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(CONTACT_EMAIL) + '&su=' + subj;
+    if (!CONTACT_EMAIL) {
+      a.style.display = 'none';
+      t.textContent = T[lang].mail_missing;
+      return;
+    }
+    a.style.display = '';
+    a.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(T[lang].mail_subject);
     t.textContent = CONTACT_EMAIL;
-  }
-
-  // «Скопіювати адресу»: для тих, у кого на пристрої не налаштована поштова програма
-  function copyMail() {
-    var label = document.querySelector('#copy span');
-    function done() {
-      label.textContent = T[lang].contact_copied;
-      setTimeout(function () { label.textContent = T[lang].contact_copy; }, 1800);
-    }
-    function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = CONTACT_EMAIL; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { /* адреса видна текстом, можна виділити вручну */ }
-      document.body.removeChild(ta);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(CONTACT_EMAIL).then(done, fallback);
-    } else { fallback(); }
   }
 
   function setLang(l) {
@@ -129,9 +117,6 @@
     setMail();
     try { localStorage.setItem('portfolio.lang', l); } catch (e) { /* не страшно */ }
   }
-
-  var copyBtn = document.getElementById('copy');
-  if (copyBtn) copyBtn.addEventListener('click', copyMail);
 
   var btns = document.querySelectorAll('.lang button');
   for (var k = 0; k < btns.length; k++) {
